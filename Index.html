@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satya Nursing - Anonymous Message</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: #f0f2f5; color: #333; 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; margin: 0; padding: 15px;
+        }
+        .form-card { 
+            background: #fff; width: 100%; max-width: 400px; 
+            border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            overflow: hidden; padding: 30px; border-top: 10px solid #7d2ae8;
+        }
+        header { text-align: center; margin-bottom: 25px; }
+        header h1 { font-size: 1.5rem; color: #7d2ae8; margin: 0; }
+        header p { font-size: 0.9rem; color: #666; margin-top: 5px; }
+
+        .input-group { margin-bottom: 20px; }
+        textarea { 
+            width: 100%; height: 120px; border: 2px solid #eee; border-radius: 12px; 
+            padding: 15px; font-size: 16px; outline: none; transition: 0.3s; 
+            font-family: inherit; resize: none; box-sizing: border-box;
+        }
+        textarea:focus { border-color: #7d2ae8; }
+        
+        .submit-btn { 
+            width: 100%; background: #7d2ae8; color: #fff; border: none; 
+            padding: 15px; border-radius: 12px; font-size: 1rem; font-weight: 600; 
+            cursor: pointer; transition: 0.3s;
+        }
+        .submit-btn:hover { background: #6a21c7; }
+
+        /* Flirting Popup - SurveyHeart Style Alert */
+        #popup {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .popup-box { 
+            background: #fff; padding: 25px; border-radius: 15px; 
+            text-align: center; max-width: 300px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
+        }
+        .popup-box h2 { color: #2ecc71; margin-top: 0; }
+        .popup-box p { color: #555; margin-bottom: 20px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div id="popup">
+        <div class="popup-box">
+            <h2>Success! ✅</h2>
+            <p id="flirtText"></p>
+            <button onclick="closePopup()" class="submit-btn">Great! 😉</button>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <header>
+            <h1>SATYA NURSING</h1>
+            <p>Send an anonymous message!</p>
+        </header>
+
+        <div class="input-group">
+            <textarea id="msg" placeholder="Write your secret here..."></textarea>
+        </div>
+
+        <button onclick="sendMsg()" class="submit-btn">SUBMIT MESSAGE</button>
+        
+        <p style="text-align:center; font-size: 0.7rem; color: #999; margin-top: 20px;">
+            Your identity remains 100% secret.
+        </p>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDiiamdSAHEbD65xQzFcZfayXWNb-1k06E",
+            authDomain: "confessions-452d8.firebaseapp.com",
+            projectId: "confessions-452d8",
+            storageBucket: "confessions-452d8.firebasestorage.app",
+            messagingSenderId: "927362667007",
+            appId: "1:927362667007:web:ca35ea6ff24f27ad1257ca"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const lines = [
+            "Aapka raaz toh bhej diya, par aapke dil mein jagah kab milegi? 😉",
+            "Bomb drop ho gaya, ab aap kab mujhpe drop hogi? 💣❤️",
+            "Raaz toh raaz hi rahega, par mera pyaar sareaam hai! 🌹",
+            "College ka sabse haseen raaz mil gaya humein! 😍"
+        ];
+
+        function sendMsg() {
+            const val = document.getElementById('msg').value;
+            if(!val.trim()) return alert("Kuch likho toh sahi!");
+
+            db.collection("confessions").add({
+                text: val,
+                time: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                document.getElementById('msg').value = "";
+                document.getElementById('flirtText').innerText = lines[Math.floor(Math.random() * lines.length)];
+                document.getElementById('popup').style.display = 'flex';
+            }).catch(() => alert("Error: Rules check karein!"));
+        }
+
+        function closePopup() { document.getElementById('popup').style.display = 'none'; }
+    </script>
+</body>
+</html>
